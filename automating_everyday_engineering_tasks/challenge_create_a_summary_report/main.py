@@ -11,12 +11,17 @@ def create_summary_report(average, minimum, maximum):
     )
 
     print(report)
+    
+    # For this particular challenge, this line is not required, however
+    # in general, return a value at the end of a function is a good habit
     return report
 # Sample data
 avg = 23.456
 min_val = 12.345
 max_val = 34.567
 
+# Assign the function return value to a variable "result", 
+# so that the return value is not unnessarily printed out
 result = create_summary_report(avg, min_val, max_val)
 
 # print(result)
