@@ -2,7 +2,7 @@ import pandas as pd
 
 def clean_and_transform_device_data(df, min_value, max_value):
     # Write your code here
-    # This line filters df to keep only rows where reading is reading value
+    # This line filters df to keep only the rows where reading value
     # is less than min_value or greater than max_value
     # I used .copy() at the end of the line to create a copy of the original df dataframe, to avoid possible confusion
     df = df[(df["reading"] >= min_value) & (df["reading"] <= max_value)].copy()
