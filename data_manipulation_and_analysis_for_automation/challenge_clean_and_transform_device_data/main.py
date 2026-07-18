@@ -4,6 +4,13 @@ def clean_and_transform_device_data(df, min_value, max_value):
     # Write your code here
     # This line filters df to keep only the rows where reading value
     # is less than min_value or greater than max_value
+    # in df[...], what in the square braket is the condition of accessing data in the dataframe
+    # for example, df["reading"] selects the whole "reading" column
+    # (df["reading"] >= min_value) is a boolean condition, means all rows filling this condition are chosen, 
+    # so this expression creates a boolean series like "1 1 0 1 1"
+    # the expression (df["reading"] <= max_value) then creates "1 1 1 1 0"
+    # so (df["reading"] >= min_value) & (df["reading"] <= max_value) creates a series which is "1 1 0 1 0"
+    # so df[1 1 0 1 0] will select the rows whose boolean value is TRUE or "1"
     # I used .copy() at the end of the line to create a copy of the original df dataframe, to avoid possible confusion
     df = df[(df["reading"] >= min_value) & (df["reading"] <= max_value)].copy()
 
