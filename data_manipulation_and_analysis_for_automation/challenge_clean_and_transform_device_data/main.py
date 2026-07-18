@@ -18,7 +18,7 @@ def clean_and_transform_device_data(df, min_value, max_value):
     # This method uses less memory, increasing speed, but may cause confusion. I didn't use it here.
     # df.loc[:, "reading_fahrenheit"] = df["reading"] * 9/5 + 32
 
-    # This line creates a new column with the index of "reading_fahrenheit"
+    # This line creates a new column with the index of "reading_fahrenheit", based on the column of "reading"
     df["reading_fahrenheit"] = df["reading"] * 9/5 + 32
     return df
 
